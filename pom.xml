@@ -42,19 +42,23 @@
     </dependencies>
     
     <build>
-        <plugins>
-            <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
-                <configuration>
-                    <excludes>
-                        <exclude>
-                            <groupId>org.projectlombok</groupId>
-                            <artifactId>lombok</artifactId>
-                        </exclude>
-                    </excludes>
-                </configuration>
-            </plugin>
-        </plugins>
-    </build>
+  <plugins>
+    <plugin>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-maven-plugin</artifactId>
+      <configuration>
+        <jvmArguments>
+          -javaagent:${project.basedir}/dd-java-agent.jar
+          -Ddd.logs.injection=true
+        </jvmArguments>
+        <environmentVariables>
+          <DD_SERVICE>delfia-apm</DD_SERVICE>
+          <DD_ENV>dev</DD_ENV>
+          <DD_VERSION>1.0.0</DD_VERSION>
+        </environmentVariables>
+      </configuration>
+    </plugin>
+  </plugins>
+</build>
+
 </project>
